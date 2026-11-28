@@ -69,6 +69,16 @@ def test_html_mostra_tendencia_so_com_historico():
     assert "Tendência das habilidades" in html and "-5.5 p.p." in html
 
 
+def test_cli_relatorio_anterior_com_formato_errado_nao_derruba(tmp_path, capsys):
+    vagas = tmp_path / "vagas.json"
+    vagas.write_text(json.dumps({"dias": 30, "vagas": analise.enriquecer(VAGAS)}), encoding="utf-8")
+    for conteudo in ("[1]", '{"vagas": 5}'):
+        (tmp_path / "anterior.json").write_text(conteudo, encoding="utf-8")
+        args = ["relatorio", str(vagas), "--html", str(tmp_path / "i.html"), "--anterior", str(tmp_path / "anterior.json")]
+        assert main(args) == 0
+        assert "vagas novas omitida" in capsys.readouterr().out
+
+
 def test_cli_relatorio_grava_historico_e_publica_o_pacote(tmp_path, capsys):
     vagas = tmp_path / "vagas.json"
     vagas.write_text(json.dumps({"dias": 30, "vagas": analise.enriquecer(VAGAS)}), encoding="utf-8")

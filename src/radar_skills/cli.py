@@ -108,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.anterior and Path(args.anterior).is_file():
             try:
                 novas = analise.novas(dados["vagas"], json.loads(Path(args.anterior).read_text(encoding="utf-8"))["vagas"])
-            except (ValueError, KeyError):  # download quebrado no CI: gera o relatório sem a seção
+            except (ValueError, KeyError, TypeError):  # JSON de formato errado ([1], {"vagas": 5}) e download quebrado no CI: gera o relatório sem a seção
                 print(f"Aviso: {args.anterior} não é um vagas.json válido; seção de vagas novas omitida.")
         tend = None
         if args.historico:
