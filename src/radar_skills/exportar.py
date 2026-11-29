@@ -15,14 +15,14 @@ def exportar(linhas: list[dict], pasta: str | Path) -> dict[str, int]:
     """Grava `vagas.csv` e `vaga_skill.csv` em `pasta` (UTF-8 com BOM, que o Excel e o Power BI leem sem erro de acento)."""
     pasta = Path(pasta)
     pasta.mkdir(parents=True, exist_ok=True)
-    with open(pasta / "vagas.csv", "w", newline="", encoding="utf-8-sig") as f:
+    with (pasta / "vagas.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["id", "titulo", "empresa", "cidade", "uf", "modelo", "nivel", "publicada", "fonte", "url"])
         for i, v in enumerate(linhas, 1):
             w.writerow([i, v["titulo"], v["empresa"], v["cidade"], v["uf"], v["modelo"], v["nivel"], v["publicada"],
                         v.get("fonte", "gupy"), v["url"]])
     pares = 0
-    with open(pasta / "vaga_skill.csv", "w", newline="", encoding="utf-8-sig") as f:
+    with (pasta / "vaga_skill.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["id", "skill"])
         for i, v in enumerate(linhas, 1):
