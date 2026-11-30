@@ -148,7 +148,7 @@ def test_lacunas_separa_o_que_cobre_e_o_que_falta():
 
 
 def test_html_escapa_e_tem_filtro():
-    vagas = VAGAS + [_vaga(9, "<script>alert(1)</script> Jr", "python")]
+    vagas = [*VAGAS, _vaga(9, "<script>alert(1)</script> Jr", "python")]
     linhas = analise.enriquecer(vagas)
     html = relatorio.gerar_html(analise.resumir(linhas, hoje=HOJE), linhas)
     assert "<script>alert(1)" not in html and "&lt;script&gt;" in html
@@ -161,7 +161,7 @@ def test_exportar_gera_tabelas_ligadas_pelo_id(tmp_path, capsys):
     arquivo.write_text(json.dumps({"dias": 30, "vagas": analise.enriquecer(VAGAS)}), encoding="utf-8")
     assert main(["exportar", str(arquivo), "--pasta", str(tmp_path / "pb")]) == 0
     def ler(nome):
-        with open(tmp_path / "pb" / nome, encoding="utf-8-sig") as f:
+        with (tmp_path / "pb" / nome).open(encoding="utf-8-sig") as f:
             return list(csv.DictReader(f))
 
     vagas, pares = ler("vagas.csv"), ler("vaga_skill.csv")
@@ -173,7 +173,7 @@ def test_exportar_gera_tabelas_ligadas_pelo_id(tmp_path, capsys):
 
 
 def test_novas_compara_pelo_link_e_aparece_no_relatorio(tmp_path, capsys):
-    linhas = analise.enriquecer(VAGAS + [_vaga(5, "Analista de IA Júnior", "python", publicada="2026-10-18")])
+    linhas = analise.enriquecer([*VAGAS, _vaga(5, "Analista de IA Júnior", "python", publicada="2026-10-18")])
     anterior = analise.enriquecer(VAGAS[:2])
     novas = analise.novas(linhas, anterior)
     assert [v["url"][-1] for v in novas] == ["5", "3", "4"]  # mais recente primeiro; 1 e 2 já existiam
