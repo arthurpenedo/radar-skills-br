@@ -75,6 +75,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.comando == "coletar" and args.dias < 1:
         print("Erro: --dias precisa ser 1 ou mais.", file=sys.stderr)
         return 2
+    if args.comando == "lacunas" and not 0 <= args.minimo <= 100:  # nan/inf/negativo davam lista vazia ou tudo, sem aviso
+        print("Erro: --minimo é uma porcentagem entre 0 e 100.", file=sys.stderr)
+        return 2
     if args.comando == "coletar" and _destino_ruim("--saida", args.saida):
         return 2  # antes de baixar: não gasta a coleta para falhar na hora de gravar
     if args.comando == "relatorio" and (_destino_ruim("--html", args.html) or _destino_ruim("--resumo", args.resumo)):

@@ -55,3 +55,11 @@ def test_cli_recusa_destino_do_tipo_errado(tmp_path, capsys):
     assert main(["relatorio", str(vagas), "--resumo", str(tmp_path)]) == 2
     assert main(["exportar", str(vagas), "--pasta", str(arq)]) == 2
     assert capsys.readouterr().err.count("Erro:") == 4
+
+
+def test_lacunas_rejeita_minimo_nan_inf_ou_fora_de_0_a_100(capsys):
+    from radar_skills.cli import main
+
+    for valor in ("nan", "inf", "-1", "101"):
+        assert main(["lacunas", "resumo.json", "perfil.json", "--minimo", valor]) == 2
+    assert capsys.readouterr().err.count("--minimo") == 4
