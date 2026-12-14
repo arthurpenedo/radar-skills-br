@@ -15,7 +15,7 @@ from . import remotas as remotas_mod
 def _ler_json(caminho: str, chave: str) -> dict | None:
     """Lê um JSON de entrada; arquivo ausente ou quebrado vira mensagem, não traceback."""
     try:
-        dados = json.loads(Path(caminho).read_text(encoding="utf-8"))
+        dados = json.loads(Path(caminho).read_text(encoding="utf-8-sig"))
     except (OSError, ValueError) as e:
         print(f"Erro: não consegui ler {caminho}: {e}", file=sys.stderr)
         return None
@@ -113,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
         novas = None
         if args.anterior and Path(args.anterior).is_file():
             try:
-                novas = analise.novas(dados["vagas"], json.loads(Path(args.anterior).read_text(encoding="utf-8"))["vagas"])
+                novas = analise.novas(dados["vagas"], json.loads(Path(args.anterior).read_text(encoding="utf-8-sig"))["vagas"])
             except (ValueError, KeyError, TypeError):  # JSON de formato errado ([1], {"vagas": 5}) e download quebrado no CI: gera o relatório sem a seção
                 print(f"Aviso: {args.anterior} não é um vagas.json válido; seção de vagas novas omitida.")
         tend = None

@@ -76,3 +76,14 @@ def test_destino_dentro_de_arquivo_da_erro_claro_sem_traceback(tmp_path, capsys)
     assert "fica dentro de um arquivo" in capsys.readouterr().err
     assert main(["exportar", str(vagas), "--pasta", str(arquivo / "csv")]) == 2
     assert "fica dentro de um arquivo" in capsys.readouterr().err
+
+
+def test_relatorio_le_vagas_json_com_bom(tmp_path, capsys):
+    """JSON salvo pelo Bloco de Notas ou por `>` do PowerShell 5.1 começa com BOM."""
+    from radar_skills.cli import main
+
+    vagas = tmp_path / "vagas.json"
+    vagas.write_bytes(b"\xef\xbb\xbf" + json.dumps({"vagas": []}).encode("utf-8"))
+    saida = tmp_path / "site"
+    assert main(["relatorio", str(vagas), "--html", str(saida / "i.html"), "--resumo", str(saida / "r.json")]) == 0
+    assert (saida / "r.json").is_file()
