@@ -34,6 +34,9 @@ def _destino_ruim(opcao: str, caminho: str, pasta: bool = False) -> bool:
     if not pasta and p.is_dir():
         print(f"Erro: {opcao} precisa ser um arquivo, mas {caminho} é uma pasta.", file=sys.stderr)
         return True
+    if any(q.is_file() for q in p.parents):  # `--html pagina.html/x.html`: mkdir estouraria FileExistsError
+        print(f"Erro: {opcao} {caminho} fica dentro de um arquivo, não de uma pasta.", file=sys.stderr)
+        return True
     return False
 
 

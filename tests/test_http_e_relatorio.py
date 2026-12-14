@@ -63,3 +63,16 @@ def test_lacunas_rejeita_minimo_nan_inf_ou_fora_de_0_a_100(capsys):
     for valor in ("nan", "inf", "-1", "101"):
         assert main(["lacunas", "resumo.json", "perfil.json", "--minimo", valor]) == 2
     assert capsys.readouterr().err.count("--minimo") == 4
+
+
+def test_destino_dentro_de_arquivo_da_erro_claro_sem_traceback(tmp_path, capsys):
+    from radar_skills.cli import main
+
+    arquivo = tmp_path / "pagina.html"
+    arquivo.write_text("x", encoding="utf-8")
+    vagas = tmp_path / "vagas.json"
+    vagas.write_text(json.dumps({"vagas": []}), encoding="utf-8")
+    assert main(["relatorio", str(vagas), "--html", str(arquivo / "x.html")]) == 2
+    assert "fica dentro de um arquivo" in capsys.readouterr().err
+    assert main(["exportar", str(vagas), "--pasta", str(arquivo / "csv")]) == 2
+    assert "fica dentro de um arquivo" in capsys.readouterr().err
