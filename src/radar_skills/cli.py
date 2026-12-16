@@ -8,7 +8,7 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
-from . import analise, coleta, exportar, historico, relatorio
+from . import __version__, analise, coleta, exportar, historico, relatorio
 from . import remotas as remotas_mod
 
 
@@ -42,6 +42,7 @@ def _destino_ruim(opcao: str, caminho: str, pasta: bool = False) -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="radar-skills", description="O que as vagas de tecnologia no Brasil pedem")
+    p.add_argument("--version", action="version", version=f"radar-skills {__version__}")
     sub = p.add_subparsers(dest="comando", required=True)
 
     c = sub.add_parser("coletar", help="baixa as vagas da Gupy e salva o JSON enriquecido")
