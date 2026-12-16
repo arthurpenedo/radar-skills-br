@@ -53,6 +53,8 @@ Falta:     Power BI / BI (42%), JavaScript/TypeScript (25%), Spark / dbt / Airfl
 
 ## Como rodar
 
+Para ver a versão instalada: `radar-skills --version`.
+
 ```bash
 pip install -e ".[dev]"
 radar-skills coletar --saida vagas.json            # ~2 min, 12 buscas na Gupy
